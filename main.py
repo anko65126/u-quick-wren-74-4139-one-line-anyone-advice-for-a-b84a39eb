@@ -1,24 +1,32 @@
-"""Entry for: One Line, Anyone: Advice for a Fresh Start.
+"""Write a single sentence of advice for someone starting over."""
 
-Writes one line of advice for someone starting over to /output/entry.txt.
-The gate allows 1 to 120 characters; the line is checked before writing.
-"""
+from pathlib import Path
 
-import os
+OUTPUT_DIR = Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
 
-LINE = (
-    "Make the bed, pay the smallest bill you owe, eat something warm; "
-    "a start you can finish beats a plan you can admire."
-)
+WAKE_TIME = "6:30"
+MIN_CHARS = 1
+MAX_CHARS = 120
+
+
+def compose_advice() -> str:
+    opening = f"Tonight, set an alarm for {WAKE_TIME}"
+    preparation = "put your shoes beside it"
+    action = "walk to the corner and back"
+    closing = "before deciding anything else"
+    sentence = f"{opening}, {preparation}, and {action} {closing}."
+    return sentence
 
 
 def main() -> None:
-    text = LINE.strip()
-    assert 1 <= len(text) <= 120, f"line is {len(text)} characters"
-    assert "\n" not in text
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(text)
+    advice = compose_advice()
+    assert MIN_CHARS <= len(advice) <= MAX_CHARS, len(advice)
+    # The entry must stay a single sentence: one closing period, no exclamation.
+    assert advice.endswith(".") and advice.count(".") == 1
+    assert "!" not in advice
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(advice + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
