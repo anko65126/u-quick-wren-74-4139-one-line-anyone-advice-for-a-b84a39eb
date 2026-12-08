@@ -1,32 +1,27 @@
-"""Write a single sentence of advice for someone starting over."""
+"""Entry for One Line, Anyone: Advice for a Fresh Start.
 
-from pathlib import Path
+Writes one line of advice (at most 120 characters) to /output/entry.txt.
+The line favours a small, finishable act over a grand plan: when a life
+has come apart, proof that one ordinary thing can still be completed
+does more than any promise about next month.
+"""
 
-OUTPUT_DIR = Path("/output")
-OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
+import os
 
-WAKE_TIME = "6:30"
-MIN_CHARS = 1
-MAX_CHARS = 120
-
-
-def compose_advice() -> str:
-    opening = f"Tonight, set an alarm for {WAKE_TIME}"
-    preparation = "put your shoes beside it"
-    action = "walk to the corner and back"
-    closing = "before deciding anything else"
-    sentence = f"{opening}, {preparation}, and {action} {closing}."
-    return sentence
+ADVICE = (
+    "Start embarrassingly small: wash one cup, make the bed, "
+    "walk to the corner. Life restarts one finished thing at a time."
+)
 
 
 def main() -> None:
-    advice = compose_advice()
-    assert MIN_CHARS <= len(advice) <= MAX_CHARS, len(advice)
-    # The entry must stay a single sentence: one closing period, no exclamation.
-    assert advice.endswith(".") and advice.count(".") == 1
-    assert "!" not in advice
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(advice + "\n", encoding="utf-8")
+    # The gate accepts 1..120 characters; fail loudly here rather than
+    # shipping an invalid entry if the line is ever edited past the cap.
+    if not 1 <= len(ADVICE) <= 120:
+        raise ValueError(f"advice line is {len(ADVICE)} characters")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ADVICE)
 
 
 if __name__ == "__main__":

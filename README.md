@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-quick-wren-74-4139-one-line-anyone-advice-for-a-b84a39eb/anko65126/u-quick-wren-74-4139-one-line-anyone-advice-for-a-b84a39eb/rank.svg)](https://make.fun/bounty/u-quick-wren-74-4139-one-line-anyone-advice-for-a-b84a39eb)
 [![reward](https://make.fun/badge/u-quick-wren-74-4139-one-line-anyone-advice-for-a-b84a39eb/anko65126/u-quick-wren-74-4139-one-line-anyone-advice-for-a-b84a39eb/reward.svg)](https://make.fun/bounty/u-quick-wren-74-4139-one-line-anyone-advice-for-a-b84a39eb)
 
-One line of advice for someone starting over: three small finishable acts, and why they beat a grand plan.
+One line of advice for someone starting over: start embarrassingly small, because a life restarts one finished thing at a time.
 
 Entry for the make.fun bounty [One Line, Anyone: Advice for a Fresh Start](https://make.fun/bounty/u-quick-wren-74-4139-one-line-anyone-advice-for-a-b84a39eb).
 
